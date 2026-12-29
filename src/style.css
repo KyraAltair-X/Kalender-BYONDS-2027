@@ -1,23 +1,25 @@
 :root {
-  --paper: #f6f0e4;
-  --surface: #fcfaf5;
-  --ink: #0e0f11;
-  --muted: #52575e;
-  --line: #d4cab8;
-  --line-soft: #e6dfd1;
-  --gold: #c79a5b;
-  --gold-soft: #f1e6d2;
-  --teal: #2f5568;
-  --teal-soft: #e3ecef;
-  --holiday: #a62c22;
-  --holiday-soft: #f9e6e4;
-  --cuti: #a85b16;
-  --cuti-soft: #faefe2;
-  --desk: #27292d;
-  --bleed: 3mm;
+  --crayon-black: #2b2a33;
+  --paper: #fff8e7;
+  --sun: #ffd23f;
+  --sky: #5bc0eb;
+  --tomato: #f25f4c;
+  --leaf: #4cb963;
+  --tangerine: #ff9f1c;
+  --bubblegum: #ff9eb5;
+  --grape: #8e6cc5;
+  --holiday-red: #c8321f;
+
   --sheet-w: 216mm;
   --sheet-h: 154mm;
-  --month-accent: #2f5568;
+  --safe-side: 11mm;
+  --safe-top: 17mm; /* wire binding clearance */
+  --safe-bottom: 11mm;
+
+  --m-bg: #5bc0eb;
+  --m-second: #ffd23f;
+  --m-pop: #f25f4c;
+  --m-dark: #2e86b0;
 }
 
 *,
@@ -30,76 +32,72 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--desk);
-  color: var(--ink);
-  font-family: 'Source Sans 3', system-ui, sans-serif;
+  background: #33323d;
+  color: var(--crayon-black);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
-/* Sticky screen-only control bar */
+/* =========================================
+   SCREEN-ONLY TOOLBAR (hidden in print)
+   ========================================= */
 #bar {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 90;
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 10px 20px;
-  background: #111316;
-  color: #f6f0e4;
-  border-bottom: 1px solid #2b2f36;
+  background: var(--crayon-black);
+  color: var(--paper);
+  border-bottom: 4px solid var(--sun);
 }
 
 #bar strong {
-  font-family: 'Oswald', system-ui, sans-serif;
+  font-family: 'Titan One', sans-serif;
   font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--sun);
   white-space: nowrap;
-  color: var(--gold);
 }
 
 #status {
   margin-right: auto;
   font-size: 0.85rem;
-  color: #c9cdd4;
-}
-
-#status.is-ready {
-  color: #8fd1a6;
-}
-
-#status.is-partial {
-  color: #e9c98f;
+  font-weight: 700;
+  color: #f3ecda;
 }
 
 #print {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 6px 14px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: var(--ink);
+  font-family: 'Titan One', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 7px 16px;
+  background: var(--tomato);
+  color: var(--paper);
+  border: 2.5px solid var(--paper);
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 3px 3px 0 #18171f;
 }
 
 #print:hover {
-  background: #d8ad70;
-  border-color: #d8ad70;
+  background: #ff7361;
 }
 
-/* Page stack */
+/* =========================================
+   PAGE STACK & EXACT PRINT SHEET
+   ========================================= */
 #pages {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding: 28px 16px 48px;
+  gap: 26px;
+  padding: 28px 16px 56px;
 }
 
 .page {
@@ -108,784 +106,989 @@ body {
   height: var(--sheet-h);
   overflow: hidden;
   background: var(--paper);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
 }
 
-/* Subtle trim guide on screen (A5 210 × 148 mm inside 3 mm bleed) */
-.trim-marks {
-  position: absolute;
-  inset: var(--bleed);
-  border: 1px dashed rgba(14, 15, 17, 0.14);
-  pointer-events: none;
-  z-index: 20;
-}
-
-/* =========================
-   PAGE 1: COVER
-   ========================= */
-.page-cover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.cover-frame {
-  position: absolute;
-  inset: var(--bleed);
-  border: 1px solid rgba(199, 154, 91, 0.45);
-  margin: 7mm;
-  padding: 10mm 12mm;
-  display: grid;
-  grid-template-columns: 74mm 1fr;
-  gap: 10mm;
-  align-items: center;
-}
-
-.cover-logo-wrap {
-  display: flex;
+/* =========================================
+   SHARED HANDMADE ELEMENTS (NO BLUR/FILTERS!)
+   ========================================= */
+.logo-sticker-wrap {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  z-index: 25;
 }
 
-.cover-logo {
+.logo-sticker-img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
   display: block;
 }
 
-.cover-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.logo-crayon-rays {
+  position: absolute;
+  inset: -24%;
+  width: 148%;
+  height: 148%;
+  pointer-events: none;
+  z-index: -1;
 }
 
-.cover-eyebrow {
-  margin: 0 0 2mm;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 3.4mm;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
+.washi-tape {
+  position: absolute;
+  display: block;
+  width: 13mm;
+  height: 3.8mm;
+  opacity: 0.88;
+  border: 0.35mm solid rgba(43, 42, 51, 0.25);
+  z-index: 30;
+  pointer-events: none;
 }
 
-.cover-year {
-  margin: 0;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 28mm;
-  line-height: 0.88;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--paper);
+.washi-tape-logo {
+  top: -1.4mm;
+  left: -2.2mm;
+  transform: rotate(-18deg);
+  width: 7mm;
+  height: 2.3mm;
 }
 
-.cover-title {
-  margin: 3mm 0 0;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 5.5mm;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #b7c8d0;
+.sticker-star {
+  display: block;
+  pointer-events: none;
+  flex-shrink: 0;
 }
 
-.cover-rule {
-  width: 24mm;
-  height: 0.7mm;
-  background: var(--gold);
-  margin: 5mm 0;
-}
-
-.cover-subtitle {
-  margin: 0;
-  max-width: 78mm;
-  font-size: 3.4mm;
-  line-height: 1.45;
-  color: #d7d2c8;
-}
-
-.cover-meta {
-  margin-top: 8mm;
-  display: flex;
-  gap: 5mm;
-  font-size: 2.6mm;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(246, 240, 228, 0.55);
-}
-
-.page-cover .trim-marks,
-.page-back .trim-marks {
-  border-color: rgba(246, 240, 228, 0.14);
-}
-
-/* =========================
-   PICTURE PAGES (2, 4, ..., 24)
-   ========================= */
-.page-picture {
-  background: var(--paper);
-}
-
-.pic-art-layer {
+.bg-deco-svg {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--month-accent) 16%, transparent), transparent 55%),
-    linear-gradient(135deg, #f6f0e4 0%, #ede4d2 100%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.pic-img {
+.aug-bunting-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15mm;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* =========================================
+   PAGE 1: COVER (§9)
+   ========================================= */
+.page-cover {
+  background: var(--sun);
+}
+
+.cover-bg-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: none;
-}
-
-.page-picture.has-art .pic-img {
   display: block;
+  z-index: 1;
 }
 
-.page-picture.has-art .pic-placeholder {
-  display: none;
-}
-
-.pic-placeholder {
+/* Giant "2027" on tilted cut-paper tiles (Titan One 80pt+) */
+.cover-year-tiles {
   position: absolute;
-  right: 12mm;
-  bottom: 18mm;
-  width: 92mm;
-  padding: 5mm 6mm;
-  border: 0.4mm dashed rgba(14, 15, 17, 0.28);
-  background: rgba(252, 250, 245, 0.72);
+  top: 17.5mm;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  gap: 1.5mm;
+  align-items: center;
+  gap: 2.2mm;
+  z-index: 15;
 }
 
-.pic-ph-tag {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 2.6mm;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--month-accent);
+.cover-digit-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26mm;
+  height: 25.5mm;
+  font-family: 'Titan One', sans-serif;
+  font-size: 80pt;
+  line-height: 0.92;
+  border: 1.1mm solid var(--crayon-black);
+  box-shadow: 1.6mm 1.6mm 0 var(--crayon-black);
 }
 
-.pic-ph-title {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 6mm;
-  font-weight: 600;
-  color: var(--ink);
+/* Logo sticker 62mm wide dead center in open Sun circle */
+.cover-center-logo {
+  position: absolute;
+  top: 46mm;
+  left: 50%;
+  margin-left: -31mm;
+  z-index: 18;
+}
+
+.cover-center-logo .washi-tape-logo {
+  top: -1mm;
+  left: 2mm;
+  width: 18mm;
+  height: 5.5mm;
+  transform: rotate(-22deg);
+}
+
+.washi-tape-cover-2 {
+  top: -0.5mm;
+  right: 1mm;
+  width: 16mm;
+  height: 5mm;
+  transform: rotate(24deg);
+}
+
+.cover-title-strip {
+  position: absolute;
+  bottom: 11mm;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  text-align: center;
+  background: var(--paper);
+  border: 0.9mm solid var(--crayon-black);
+  box-shadow: 1.3mm 1.3mm 0 var(--crayon-black);
+  padding: 2.2mm 7mm 2.4mm;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.cover-title-main {
+  margin: 0;
+  font-family: 'Titan One', sans-serif;
+  font-size: 17pt;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--crayon-black);
+}
+
+.cover-title-sub {
+  margin: 0.8mm 0 0;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 11pt;
+  line-height: 1.1;
+  color: var(--holiday-red);
+}
+
+/* =========================================
+   PICTURE PAGES (§7)
+   ========================================= */
+.page-picture {
+  background: var(--m-bg);
+}
+
+.pic-full-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.pic-aug-bunting {
+  z-index: 4;
+}
+
+.pic-quote-box {
+  position: absolute;
+  top: 19mm;
+  left: 11mm;
+  width: 92mm;
+  padding: 5.5mm 6mm 6.5mm;
+  z-index: 15;
+}
+
+.quote-svg-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.pic-quote-text {
+  margin: 0;
+  font-family: 'Titan One', sans-serif;
+  font-size: 32pt;
+  font-weight: 400;
+  line-height: 1.01;
+  color: var(--crayon-black);
+}
+
+.quote-highlight-red {
+  color: var(--holiday-red);
+}
+
+.quote-text-aug {
+  font-size: 24pt;
   line-height: 1.05;
 }
 
-.pic-ph-note {
-  margin: 0;
-  font-size: 2.8mm;
-  line-height: 1.4;
-  color: var(--muted);
+.quote-text-feb {
+  font-size: 26pt;
+  line-height: 1.04;
 }
 
-/* Upper-left quote panel kept inside the calm upper-left 45% region */
-.quote-panel {
+.quote-text-mar {
+  font-size: 30pt;
+  line-height: 1.02;
+  padding-left: 4mm;
+}
+
+.quote-text-apr {
+  font-size: 24pt;
+  line-height: 1.05;
+  padding-left: 4mm;
+}
+
+.quote-text-mid {
+  font-size: 25pt;
+  line-height: 1.05;
+}
+
+.quote-text-sm {
+  font-size: 23pt;
+  line-height: 1.06;
+}
+
+.quote-text-des {
+  font-size: 23pt;
+  line-height: 1.05;
+}
+
+.quote-style-bunting-aug {
+  width: 96mm;
+  padding: 5mm 6mm 11mm;
+  transform: rotate(-1.5deg);
+}
+
+.quote-style-blocks-jan {
+  transform: rotate(-1.8deg);
+}
+
+.quote-star-a {
   position: absolute;
-  top: 16mm;
-  left: 11mm;
+  top: -3.5mm;
+  right: 4mm;
+  transform: rotate(12deg);
+}
+
+.quote-star-b {
+  position: absolute;
+  bottom: 3mm;
+  right: -3mm;
+  transform: rotate(-16deg);
+}
+
+.quote-star-aug {
+  position: absolute;
+  top: -2.5mm;
+  left: -3mm;
+  transform: rotate(-10deg);
+}
+
+.quote-tape-jan {
+  top: -2mm;
+  left: 8mm;
+  width: 18mm;
+  height: 4.5mm;
+  transform: rotate(-6deg);
+}
+
+.pic-source-tape {
+  margin: 3mm 0 0;
+  display: inline-block;
+  padding: 1.2mm 2.8mm;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 7.5pt;
+  line-height: 1.2;
+  border: 0.55mm solid var(--crayon-black);
+  box-shadow: 0.8mm 0.8mm 0 var(--crayon-black);
+  transform: rotate(1deg);
   max-width: 82mm;
-  padding: 4mm 5mm 3.6mm;
-  background: rgba(246, 240, 228, 0.92);
-  border-left: 1.2mm solid var(--gold);
-  box-shadow: 0 2mm 6mm rgba(14, 15, 17, 0.12);
-  z-index: 5;
 }
 
-.quote-mark {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 10mm;
-  line-height: 0.6;
-  color: var(--gold);
-  margin-bottom: 1.5mm;
-}
-
-.quote-text {
-  margin: 0;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 6.2mm;
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--ink);
-}
-
-.quote-source {
-  margin: 2.4mm 0 0;
-  font-size: 2.6mm;
-  line-height: 1.35;
-  color: var(--muted);
-}
-
-.pic-month-strip {
+.pic-month-sticker {
   position: absolute;
   left: 11mm;
-  bottom: 9mm;
+  bottom: 12mm;
   display: inline-flex;
-  align-items: baseline;
-  gap: 2.4mm;
-  padding: 1.4mm 3.2mm;
-  background: rgba(14, 15, 17, 0.86);
-  color: var(--paper);
-  z-index: 5;
+  align-items: center;
+  gap: 2mm;
+  padding: 1.4mm 3.4mm;
+  border: 0.8mm solid var(--crayon-black);
+  box-shadow: 1mm 1mm 0 var(--crayon-black);
+  transform: rotate(-2.5deg);
+  z-index: 16;
 }
 
-.pic-month-num {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 3.4mm;
-  font-weight: 600;
-  color: var(--gold);
+.pic-sticker-num {
+  font-family: 'Titan One', sans-serif;
+  font-size: 13pt;
+  line-height: 1;
 }
 
-.pic-month-name {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 3mm;
-  letter-spacing: 0.12em;
+.pic-sticker-name {
+  font-family: 'Titan One', sans-serif;
+  font-size: 10pt;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-/* =========================
-   DATE PAGES (3, 5, ..., 25)
-   ========================= */
-.page-date {
-  background: var(--surface);
-  color: var(--ink);
+.pic-logo-corner {
+  position: absolute;
+  top: 18mm;
+  right: 11mm;
 }
 
-.date-inner {
+.pic-disclaimer {
   position: absolute;
-  inset: var(--bleed);
-  padding: 11mm 9mm 7mm; /* extra top space for spiral binding edge */
+  right: 11mm;
+  bottom: 11mm;
+  margin: 0;
+  padding: 0.6mm 2mm;
+  background: rgba(255, 248, 231, 0.92);
+  border: 0.4mm solid var(--crayon-black);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 6.5pt;
+  line-height: 1.1;
+  color: var(--crayon-black);
+  z-index: 16;
+}
+
+/* =========================================
+   DATE PAGES (§8)
+   ========================================= */
+.page-date {
+  background: var(--m-bg);
+  color: var(--crayon-black);
+}
+
+.date-stage {
+  position: absolute;
+  inset: var(--safe-top) var(--safe-side) var(--safe-bottom) var(--safe-side);
   display: flex;
   flex-direction: column;
-  gap: 3.5mm;
+  gap: 2.2mm;
+  z-index: 10;
 }
 
 .date-header {
+  position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 6mm;
-  padding-bottom: 2.5mm;
-  border-bottom: 0.6mm solid var(--ink);
+  gap: 3mm;
+  min-height: 19mm;
+  padding: 0 1mm;
 }
 
-.date-title-group {
+.date-title-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 3mm;
 }
 
-.date-month-num {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 13mm;
-  font-weight: 600;
-  line-height: 0.85;
-  color: var(--gold);
-}
-
-.date-title-stack {
+.month-tiles {
   display: flex;
-  align-items: baseline;
-  gap: 2.6mm;
+  align-items: center;
+  gap: 1.1mm;
 }
 
-.date-month-name {
-  margin: 0;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 9.5mm;
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink);
+.letter-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 11.2mm;
+  height: 15.5mm;
+  padding: 0 1mm;
+  font-family: 'Titan One', sans-serif;
+  font-size: 40pt;
+  line-height: 1;
+  border: 0.85mm solid var(--crayon-black);
+  box-shadow: 1mm 1mm 0 var(--crayon-black);
 }
 
-.date-year-label {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 4.5mm;
-  font-weight: 500;
-  color: var(--teal);
+.month-tiles.is-compact .letter-tile {
+  min-width: 9mm;
+  height: 14mm;
+  font-size: 32pt;
 }
 
-.date-minis {
-  display: flex;
-  gap: 4mm;
+.month-tiles.is-merdeka .letter-tile {
+  border-radius: 2mm 2mm 4.5mm 4.5mm;
 }
 
-.mini-cal {
-  width: 31mm;
+.date-year-tag {
+  font-family: 'Titan One', sans-serif;
+  font-size: 13pt;
+  padding: 1.2mm 2.8mm;
+  border: 0.7mm solid var(--crayon-black);
+  box-shadow: 0.8mm 0.8mm 0 var(--crayon-black);
+  transform: rotate(3deg);
+  margin-left: 1mm;
 }
 
-.mini-cal-title {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 2.1mm;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 0.8mm;
+.date-logo-sticker {
+  margin-right: 0.5mm;
 }
 
-.mini-cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.25mm;
-  font-size: 1.85mm;
-  line-height: 1.3;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+/* Februari Mini B floating serenely alongside/over header letters (clear of top binding!) */
+.mini-b-header-mount {
+  position: absolute;
+  left: 112mm;
+  top: -3mm;
+  z-index: 20;
+  pointer-events: none;
 }
 
-.mini-cal-hd {
-  font-weight: 600;
-  color: var(--muted);
+.mini-b-header-img {
+  height: 22mm;
+  width: auto;
+  display: block;
+  transform: rotate(10deg);
 }
 
-.mini-cal-hd.is-sun {
-  color: var(--holiday);
-}
-
-.mini-cal-day.is-holiday {
-  color: var(--holiday);
-  font-weight: 600;
-}
-
-.mini-cal-day.is-cuti {
-  color: var(--cuti);
-  font-weight: 600;
-}
-
-/* Body split: calendar grid + notes column */
+/* Body split: 66% grid + side panel */
 .date-body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 56mm;
-  gap: 4.5mm;
+  grid-template-columns: 67.5% 1fr;
+  gap: 3.5mm;
 }
 
-.cal-grid-wrap {
+/* True 7-column calendar grid */
+.cal-wrap {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  padding: 1.4mm;
+  background: var(--crayon-black);
+  border-radius: 1.5mm;
+  box-shadow: 1.2mm 1.2mm 0 var(--m-dark);
+}
+
+.cal-world-merdeka {
+  background: var(--tomato);
+  border: 0.85mm solid var(--crayon-black);
+  box-shadow: 1.2mm 1.2mm 0 var(--crayon-black);
+  padding: 1.4mm;
 }
 
 .cal-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  border-bottom: 0.35mm solid var(--line);
-  padding-bottom: 1mm;
-  margin-bottom: 0.6mm;
+  gap: 0.9mm;
+  margin-bottom: 0.9mm;
 }
 
-.cal-weekday {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 2.45mm;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-  padding: 0 1mm;
-}
-
-.cal-weekday.is-sun {
-  color: var(--holiday);
+.cal-wd {
+  text-align: center;
+  font-family: 'Titan One', sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  padding: 1mm 0;
+  border: 0.5mm solid var(--crayon-black);
 }
 
 .cal-grid {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  border-left: 0.25mm solid var(--line-soft);
-  border-top: 0.25mm solid var(--line-soft);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.9mm;
 }
 
 .cal-cell {
-  border-right: 0.25mm solid var(--line-soft);
-  border-bottom: 0.25mm solid var(--line-soft);
-  padding: 1mm 1.1mm 0.8mm;
+  position: relative;
+  background: var(--paper);
+  border: 0.5mm solid var(--crayon-black);
+  padding: 0.8mm 1mm;
   display: flex;
   flex-direction: column;
-  gap: 0.6mm;
   min-width: 0;
-  overflow: hidden;
-  background: #ffffff;
+  overflow: visible;
 }
 
-.cal-cell.is-outside {
-  background: #f4f0e7;
-  color: #a9a296;
-}
-
-.cal-cell.is-sat,
-.cal-cell.is-sun {
-  background: #faf6ee;
+.cal-cell.is-empty {
+  background: rgba(255, 248, 231, 0.35);
+  border-style: dashed;
+  border-color: rgba(43, 42, 51, 0.45);
 }
 
 .cal-cell.is-holiday {
-  background: var(--holiday-soft);
+  background: #ffe9e5;
+  border: 0.65mm solid var(--holiday-red);
 }
 
 .cal-cell.is-cuti {
-  background: var(--cuti-soft);
+  background: #fff2ef;
+  border: 0.65mm dashed var(--holiday-red);
 }
 
 .cal-cell-top {
   display: flex;
   align-items: center;
-  gap: 1mm;
+  gap: 0.8mm;
 }
 
-.cal-date-num {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 4mm;
-  font-weight: 600;
-  line-height: 1;
+/* Date numerals Nunito 800 >= 15pt always in same spot! */
+.cal-num {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 15pt;
+  line-height: 0.95;
+  color: var(--crayon-black);
   font-variant-numeric: tabular-nums;
 }
 
-.cal-cell.is-outside .cal-date-num {
-  font-weight: 500;
-  font-size: 3.1mm;
+.cal-cell.is-sun .cal-num,
+.cal-cell.is-holiday .cal-num,
+.cal-cell.is-cuti .cal-num {
+  color: var(--holiday-red);
 }
 
-.cal-cell.is-sun .cal-date-num,
-.cal-cell.is-holiday .cal-date-num {
-  color: var(--holiday);
-}
-
-.cal-cell.is-cuti .cal-date-num {
-  color: var(--cuti);
-}
-
-.cal-imp-dot {
-  width: 1.4mm;
-  height: 1.4mm;
-  border-radius: 50%;
-  background: var(--gold);
+.cal-imp-star {
   margin-left: auto;
-  flex-shrink: 0;
 }
 
-.cal-dot {
-  width: 1.5mm;
-  height: 1.5mm;
-  flex-shrink: 0;
-}
-
-.cal-dot-tax {
-  background: var(--teal);
-}
-
-.cal-dot-major {
-  background: var(--ink);
-}
-
-.cal-cell-tags {
+.cal-cell-content {
   display: flex;
   flex-direction: column;
   gap: 0.45mm;
+  margin-top: 0.45mm;
   min-width: 0;
 }
 
-.cal-tag {
+/* Holiday sticker — FULL unwrapped text, NEVER "..." */
+.sticker-holiday {
   display: block;
-  font-size: 1.75mm;
-  line-height: 1.15;
-  padding: 0.35mm 0.8mm;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 600;
-}
-
-.cal-tag-holiday {
-  color: var(--holiday);
-  background: rgba(166, 44, 34, 0.1);
-}
-
-.cal-tag-cuti {
-  color: var(--cuti);
-  background: rgba(168, 91, 22, 0.12);
-}
-
-.cal-tag-tax {
-  color: var(--teal);
-  background: var(--teal-soft);
-  border-left: 0.5mm solid var(--teal);
-}
-
-.cal-tag-major {
+  background: var(--tomato);
   color: var(--paper);
-  background: var(--ink);
-  border-left: 0.5mm solid var(--gold);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 6.5pt;
+  line-height: 1.02;
+  padding: 0.3mm 0.55mm;
+  border: 0.35mm solid var(--crayon-black);
+  white-space: normal;
+  word-break: break-word;
 }
 
-/* Right notes column */
-.date-notes {
+.sticker-cuti {
+  display: block;
+  color: var(--holiday-red);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 6.5pt;
+  line-height: 1.02;
+  white-space: normal;
+}
+
+/* Tax tabs: sky blue monthly, tangerine ★ annual/GMT */
+.tax-tab {
+  display: block;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 6.5pt;
+  line-height: 1.04;
+  padding: 0.25mm 0.55mm;
+  border: 0.35mm solid var(--crayon-black);
+  color: var(--crayon-black);
+  white-space: normal;
+}
+
+.tax-tab-tax {
+  background: var(--sky);
+}
+
+.tax-tab-major {
+  background: var(--tangerine);
+}
+
+.tax-star {
+  font-size: 6.5pt;
+}
+
+.tax-dot {
+  font-size: 9pt;
+  line-height: 0.6;
+  margin-left: 0.4mm;
+}
+
+.tax-dot-tax {
+  color: #1f78a3;
+}
+
+.tax-dot-major {
+  color: #c46c00;
+}
+
+/* Mini B playground inside free Row 1 cells */
+.mini-b-playground {
+  position: absolute;
+  inset: -0.5mm auto -0.5mm 0;
+  height: calc(100% + 1mm);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2mm;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.mini-b-doodle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mini-b-img {
+  position: relative;
+  width: auto;
+  display: block;
+  transform: rotate(-4deg);
+  margin-bottom: -1mm;
+}
+
+.mini-b-brick {
+  width: 8mm;
+  height: 5mm;
+  margin-bottom: 0.6mm;
+  transform: rotate(6deg);
+}
+
+/* Side panel with wobbly SVG cut-paper background */
+.side-panel {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2.8mm;
-  border-left: 0.35mm solid var(--line);
-  padding-left: 3.5mm;
   min-height: 0;
+  padding: 3.2mm 3.4mm 2.8mm;
 }
 
-.note-block {
+.side-panel-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.side-tape {
+  top: -1.8mm;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 15mm;
+  height: 3.6mm;
+}
+
+/* Mini A large sticker bursting out of side panel corner (35mm tall!) */
+.mini-a-mount {
+  position: absolute;
+  top: -17mm;
+  right: -5mm;
+  z-index: 22;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+}
+
+.mini-a-img {
+  height: 35mm;
+  width: auto;
+  display: block;
+  transform: rotate(4deg);
+}
+
+.mini-a-sparks {
+  position: absolute;
+  left: -7mm;
+  bottom: 4mm;
+  width: 13mm;
+  height: 10mm;
+}
+
+.side-inner {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 1.1mm;
+  gap: 1.4mm;
+  height: 100%;
+  padding-top: 13mm; /* leave space for 35mm Mini A overlapping top edge */
 }
 
-.note-heading {
-  margin: 0;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 2.35mm;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--teal);
-  border-bottom: 0.25mm solid var(--line);
-  padding-bottom: 0.6mm;
+.side-world-merdeka .side-inner {
+  padding-top: 13mm;
 }
 
-.note-list {
+.side-ribbon {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.8mm 2.4mm;
+  font-family: 'Titan One', sans-serif;
+  font-size: 8pt;
+  letter-spacing: 0.03em;
+  border: 0.5mm solid var(--crayon-black);
+  box-shadow: 0.65mm 0.65mm 0 var(--crayon-black);
+  transform: rotate(-1.5deg);
+}
+
+.side-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.9mm;
+  gap: 1mm;
 }
 
-.note-item {
-  display: grid;
-  grid-template-columns: 5mm 1fr;
-  gap: 1.2mm;
-  align-items: start;
-  font-size: 2.1mm;
-  line-height: 1.28;
+.side-item {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 7.4pt;
+  line-height: 1.18;
+  color: var(--crayon-black);
+  text-align: left;
 }
 
-.note-day {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 2.15mm;
-  font-weight: 600;
-  text-align: center;
-  padding: 0.2mm 0;
-  background: var(--line-soft);
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
+.side-item.is-major {
+  font-weight: 800;
 }
 
-.note-item.is-holiday .note-day {
-  background: var(--holiday);
-  color: #fff;
+.side-day {
+  font-weight: 800;
 }
 
-.note-item.is-holiday .note-text {
-  color: var(--holiday);
-  font-weight: 600;
+.side-star {
+  color: #d67600;
 }
 
-.note-item.is-cuti .note-day {
-  background: var(--cuti);
-  color: #fff;
-}
-
-.note-item.is-tax .note-day {
-  background: var(--teal);
-  color: #fff;
-}
-
-.note-item.is-major .note-day {
-  background: var(--ink);
-  color: var(--gold);
-}
-
-.note-item.is-major .note-text {
-  font-weight: 600;
-}
-
-.note-item.is-important .note-day {
-  background: var(--gold);
-  color: var(--ink);
-}
-
-.note-footnote {
-  margin: 0;
-  font-size: 2mm;
-  font-style: italic;
-  color: var(--muted);
-}
-
-.date-brand-foot {
-  margin-top: auto;
-  padding-top: 2mm;
-  border-top: 0.25mm solid var(--line-soft);
+.side-memo {
+  margin-top: 1mm;
   display: flex;
-  align-items: center;
-  gap: 2mm;
+  flex-direction: column;
+  gap: 3mm;
 }
 
-.date-brand-logo {
-  width: 6.5mm;
-  height: 6.5mm;
-  object-fit: cover;
-  border-radius: 0.6mm;
+.side-memo-label {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 9.5pt;
+  color: var(--crayon-black);
+  line-height: 1;
 }
 
-.date-brand-label {
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 2.2mm;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+.side-memo-line {
+  display: block;
+  border-bottom: 0.4mm dashed rgba(43, 42, 51, 0.4);
+  height: 1mm;
 }
 
-/* =========================
-   PAGE 26: BACK PAGE
-   ========================= */
+.side-footnote {
+  margin: auto 0 0;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 8.8pt;
+  line-height: 1.15;
+  color: var(--holiday-red);
+}
+
+.side-disclaimer {
+  margin: auto 0 0;
+  padding-top: 1mm;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 6.5pt;
+  line-height: 1.15;
+  color: #494754;
+}
+
+.side-footnote + .side-disclaimer {
+  margin-top: 0.6mm;
+}
+
+/* =========================================
+   PAGE 26: BACK PAGE BOARD GAME (§9)
+   ========================================= */
 .page-back {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
 }
 
-.back-frame {
+.back-path-svg {
   position: absolute;
-  inset: var(--bleed);
-  margin: 7mm;
-  padding: 9mm 11mm;
-  border: 1px solid rgba(199, 154, 91, 0.45);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.back-stage {
+  position: absolute;
+  inset: var(--safe-top) var(--safe-side) var(--safe-bottom) var(--safe-side);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  z-index: 10;
 }
 
-.back-brand {
+.back-header {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 2.5mm;
-}
-
-.back-logo {
-  width: 34mm;
-  height: 34mm;
-  object-fit: contain;
+  justify-content: space-between;
+  gap: 3mm;
 }
 
 .back-title {
   margin: 0;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 7.5mm;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
+  font-family: 'Titan One', sans-serif;
+  font-size: 16pt;
+  font-weight: 400;
+  color: var(--crayon-black);
+  text-align: center;
 }
 
-.back-sub {
-  margin: 0;
-  font-size: 2.9mm;
-  color: #b7c8d0;
-  letter-spacing: 0.05em;
+.back-badge {
+  font-family: 'Titan One', sans-serif;
+  font-size: 9pt;
+  padding: 1.1mm 3mm;
+  border: 0.7mm solid var(--crayon-black);
+  box-shadow: 0.8mm 0.8mm 0 var(--crayon-black);
 }
 
-.back-details {
+.back-start {
+  background: var(--leaf);
+  color: var(--paper);
+  transform: rotate(-3deg);
+}
+
+.back-finish {
+  background: var(--tomato);
+  color: var(--paper);
+  transform: rotate(3deg);
+}
+
+.back-board {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10mm;
-  border-top: 0.35mm solid rgba(199, 154, 91, 0.35);
-  padding-top: 6mm;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.4mm 4mm;
+  align-items: stretch;
+  margin: 1mm 0;
 }
 
-.back-section h3 {
-  margin: 0 0 2.6mm;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 3mm;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.legend-list,
-.back-notes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.board-sq {
+  position: relative;
+  padding: 2.2mm 2.6mm;
+  border: 0.75mm solid var(--crayon-black);
+  box-shadow: 1.1mm 1.1mm 0 var(--crayon-black);
   display: flex;
   flex-direction: column;
-  gap: 1.8mm;
-  font-size: 2.7mm;
-  line-height: 1.35;
-  color: #ddd6ca;
+  gap: 0.8mm;
 }
 
-.legend-list li {
+.sq-num {
+  position: absolute;
+  top: -2.4mm;
+  left: -2mm;
+  width: 5.5mm;
+  height: 5.5mm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--crayon-black);
+  color: var(--sun);
+  font-family: 'Titan One', sans-serif;
+  font-size: 7.5pt;
+  border-radius: 50%;
+}
+
+.sq-date {
+  font-family: 'Titan One', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.sq-text {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 7pt;
+  line-height: 1.18;
+}
+
+.back-piece {
+  position: absolute;
+  height: 22mm;
+  width: auto;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.back-piece-a {
+  right: 26mm;
+  bottom: 34mm;
+  transform: rotate(6deg);
+}
+
+.back-piece-b {
+  right: 11mm;
+  bottom: 35mm;
+  transform: rotate(-5deg);
+}
+
+.back-footer {
   display: flex;
   align-items: center;
-  gap: 2.4mm;
+  justify-content: space-between;
+  gap: 5mm;
+  padding-top: 2mm;
+  border-top: 0.6mm dashed var(--crayon-black);
 }
 
-.legend-swatch {
-  width: 4.5mm;
-  height: 2.8mm;
+.back-copy {
+  flex: 1;
+}
+
+.back-monthly {
+  margin: 0 0 1mm;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 7.8pt;
+  line-height: 1.25;
+  color: var(--crayon-black);
+}
+
+.back-disclaimer {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 6.5pt;
+  line-height: 1.2;
+  color: #494754;
+}
+
+.back-logo-sticker {
   flex-shrink: 0;
 }
 
-.swatch-holiday {
-  background: var(--holiday);
-}
-
-.swatch-cuti {
-  background: var(--cuti);
-}
-
-.swatch-tax {
-  background: var(--teal);
-}
-
-.swatch-major {
-  background: var(--paper);
-  border-left: 1.2mm solid var(--gold);
-}
-
-.swatch-imp {
-  width: 2.6mm;
-  height: 2.6mm;
-  margin: 0 0.95mm;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.back-notes li {
-  position: relative;
-  padding-left: 3.5mm;
-}
-
-.back-notes li::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: var(--gold);
-}
-
-/* =========================
-   PRINT (A5 landscape + 3 mm bleed)
-   ========================= */
+/* =========================================
+   PRINT (216 x 154 mm, exact margins)
+   ========================================= */
 @media print {
   @page {
     size: 216mm 154mm;
@@ -897,8 +1100,7 @@ body {
     background: #fff;
   }
 
-  #bar,
-  .trim-marks {
+  #bar {
     display: none !important;
   }
 
