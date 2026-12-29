@@ -16,24 +16,23 @@ import './style.css';
 import './worlds.css';
 
 const DAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-const CREDIT = 'Dirancang oleh Komunitas BYONDS';
 const pad = (n) => String(n).padStart(2, '0');
 
 // One entry per month. The look itself lives in worlds.css (.w1 ... .w12).
 // head = title of the side panel, slot = free cells for the small mini [row, first column, columns]
 const WORLDS = {
-  1: { head: 'Tenggat Pajak', slot: [0, 0, 4] },
-  2: { head: 'Tenggat Pajak', slot: null },
-  3: { head: 'PR: Tenggat Pajak', slot: [4, 3, 4] },
-  4: { head: 'Jadwal Tenggat Pajak', slot: [0, 0, 3] },
-  5: { head: 'Nota Tenggat Pajak', slot: [5, 1, 6] },
-  6: { head: 'Acara: Tenggat Pajak', slot: [4, 3, 4] },
-  7: { head: 'Tenggat Pajak', slot: [0, 0, 3] },
-  8: { head: 'Lomba Tenggat Pajak', slot: [0, 0, 6] },
-  9: { head: 'Hasil Lab: Tenggat Pajak', slot: [4, 4, 3] },
-  10: { head: 'Resep Tenggat Pajak', slot: [0, 0, 4] },
-  11: { head: 'Berkas: Tenggat Pajak', slot: [4, 2, 5] },
-  12: { head: 'Menu Tenggat Pajak', slot: [0, 0, 2] },
+  1: { head: 'Deadline Pajak', slot: [0, 0, 4] },
+  2: { head: 'Deadline Pajak', slot: null },
+  3: { head: 'PR: Deadline Pajak', slot: [4, 3, 4] },
+  4: { head: 'Jadwal Deadline Pajak', slot: [0, 0, 3] },
+  5: { head: 'Nota Deadline Pajak', slot: [5, 1, 6] },
+  6: { head: 'Acara: Deadline Pajak', slot: [4, 3, 4] },
+  7: { head: 'Deadline Pajak', slot: [0, 0, 3] },
+  8: { head: 'Lomba Deadline Pajak', slot: [0, 0, 6] },
+  9: { head: 'Hasil Lab: Deadline Pajak', slot: [4, 4, 3] },
+  10: { head: 'Resep Deadline Pajak', slot: [0, 0, 4] },
+  11: { head: 'Berkas: Deadline Pajak', slot: [4, 2, 5] },
+  12: { head: 'Menu Deadline Pajak', slot: [0, 0, 2] },
 };
 
 const TILT = [-4, 3, -2, 5, -3, 2, -5, 4, -2];
@@ -86,7 +85,7 @@ const cover = () => `<section class="page cover">
   <img class="full" src="./art/cover.png" alt="">
   <div class="cover-year">${[...String(cal.year)].map((d, i) => `<span class="c${i}">${d}</span>`).join('')}</div>
   <img class="cover-logo" src="./brand/logo-sticker.png" alt="BYONDS">
-  <div class="cover-title"><h1>Kalender Meja BYONDS</h1><p>Tanggal merah, tenggat pajak, dan sedikit kenakalan</p><small>${CREDIT}</small></div>
+  <div class="cover-title"><h1>Kalender Meja BYONDS</h1><p>Tanggal merah, deadline pajak, dan sedikit kenakalan</p><small>Didesain dari buah pemikiran<br>Founder Komunitas BYONDS</small></div>
 </section>`;
 
 /* ---------- picture page: art + one quote card, nothing else on top of the art ---------- */
@@ -138,7 +137,6 @@ const dates = (m) => {
       ${m.footnote ? `<p class="foot red">${m.footnote}</p>` : ''}
       <p class="foot key"><i class="tax"></i>Bulanan <i class="major"></i>Tahunan / GMT <i class="off"></i>Libur</p>
       <p class="foot">Tanggal dapat berubah. Cek pengumuman resmi DJP dan pemerintah.</p>
-      <p class="foot credit">${CREDIT}</p>
     </div></aside>
   </div></section>`;
 };
@@ -154,14 +152,14 @@ const BIG = [
   ['31 Desember', 'CbCR dan notifikasi 2026'],
 ];
 const back = () => `<section class="page back"><div class="back-stage">
-  <h2>Peta Tenggat Pajak Besar ${cal.year}</h2>
+  <h2>Peta Deadline Pajak ${cal.year}</h2>
   <div class="board"><svg viewBox="0 0 130 92" preserveAspectRatio="none" aria-hidden="true"><path d="M20 15H110V46H20V77H110" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M20 15H110V46H20V77H110" fill="none" stroke="#FFD23F" stroke-width="4.4" stroke-linejoin="round"/></svg>
     <div class="sq go b0"><strong>MULAI</strong></div>
     ${BIG.map((b, i) => `<div class="sq b${i + 1}"><strong>${b[0]}</strong><span>${b[1]}</span></div>`).join('')}
     <div class="sq go b8"><strong>SELESAI</strong></div></div>
-  <div class="about"><img class="about-logo" src="./brand/logo-sticker.png" alt="BYONDS"><h3>${CREDIT}</h3><p>Kalender ini dibuat dari komunitas, untuk komunitas.</p></div>
+  <div class="about"><img class="about-logo" src="./brand/logo-sticker.png" alt="BYONDS"><h3>Didesain dari buah<br>pemikiran Founder<br>Komunitas BYONDS</h3><p>Dari komunitas, untuk komunitas.</p></div>
   <div class="monthly"><img src="./mini/01a.png" alt=""><p><b>Setiap bulan</b> Tanggal 15 setor PPh. Tanggal 20 lapor SPT Masa PPh. Akhir bulan setor dan lapor PPN.</p><img src="./mini/08b.png" alt=""></div>
-  <small>Untuk tahun buku Januari-Desember. Jika jatuh pada hari libur, tenggat masa mundur ke hari kerja berikutnya. Informasi umum, bukan nasihat pajak. Ilustrasi adalah karikatur satire dan tidak mewakili lembaga mana pun.</small>
+  <small>Untuk tahun buku Januari-Desember. Jika jatuh tempo pajak masa bertepatan dengan hari libur, batasnya mundur ke hari kerja berikutnya. Informasi umum, bukan nasihat pajak. Ilustrasi adalah karikatur satire dan tidak mewakili lembaga mana pun.</small>
 </div></section>`;
 
 document.getElementById('pages').innerHTML = cover() + cal.months.map((m) => picture(m) + dates(m)).join('') + back();

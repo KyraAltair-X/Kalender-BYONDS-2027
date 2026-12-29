@@ -19,7 +19,7 @@ ul{list-style:none}
 .c0{background:var(--tomato);transform:rotate(-5deg)}.c1{background:var(--sky);transform:rotate(4deg)}.c2{background:var(--leaf);transform:rotate(-3deg)}.c3{background:var(--orange);transform:rotate(5deg)}
 .cover-logo{position:absolute;left:79mm;top:47mm;width:58mm;transform:rotate(-3deg)}
 .cover-title{position:absolute;left:50%;bottom:11mm;transform:translateX(-50%) rotate(-1deg);padding:3mm 9mm 3.2mm;background:var(--paper);border:.9mm solid var(--ink);box-shadow:1.3mm 1.3mm 0 var(--ink);text-align:center;white-space:nowrap}
-.cover-title h1{font:400 17pt/1.1 'Titan One'}.cover-title p{font:400 11pt/1.3 'Patrick Hand';color:var(--red)}.cover-title small{font-size:7.5pt;font-weight:800}
+.cover-title h1{font:400 17pt/1.1 'Titan One'}.cover-title p{font:400 11pt/1.3 'Patrick Hand';color:var(--red)}.cover-title small{display:block;margin-top:.6mm;font-size:7.2pt;line-height:1.25;font-weight:800}
 
 /* picture pages */
 .quote{--maxh:80;position:absolute;left:12mm;top:20mm;width:90mm;padding:9mm 8mm 7mm}
@@ -83,7 +83,7 @@ aside{grid-area:side;position:relative;min-height:0;display:flex}
 .b0{grid-area:1/1;background:var(--leaf)}.b1{grid-area:1/2}.b2{grid-area:1/3;background:#FFE08A}.b3{grid-area:2/3}.b4{grid-area:2/2;background:#FFE08A}.b5{grid-area:2/1}.b6{grid-area:3/1;background:#FFE08A}.b7{grid-area:3/2}.b8{grid-area:3/3;background:var(--tomato)}
 .go{align-items:center}.go strong{font-size:14pt;color:#fff}
 .about{background:var(--sun);border:.8mm solid var(--ink);border-radius:3mm;padding:5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2mm}
-.about-logo{width:33mm}.about h3{font:400 13pt/1.15 'Titan One'}.about p{font-size:8pt}
+.about-logo{width:33mm}.about h3{font:400 9pt/1.22 'Titan One'}.about p{font-size:8pt}
 .monthly{grid-column:1/3;display:flex;align-items:center;gap:5mm;height:17mm;padding:0 5mm;background:var(--paper);border:.7mm solid var(--ink);border-radius:3mm;font-size:9pt}
 .monthly p{flex:1}.monthly b{font:400 11pt/1.2 'Titan One';display:block}.monthly img{height:19mm;margin-bottom:2mm}
 .back small{grid-column:1/3;font-size:6.8pt;line-height:1.3}
