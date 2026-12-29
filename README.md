@@ -5,7 +5,7 @@
 ## Make the calendar
 1. Put this folder in a GitHub repository. A private one is best while it is a draft.
 2. In Google AI Studio, open Build mode, click **+** in the prompt box and choose **Import from GitHub**.
-3. Paste the prompt from `AI_STUDIO_PROMPT.md`.
+3. Paste the prompt from `AI_STUDIO_ART_PROMPT.md` to redraw pictures.
 4. Open the app in its own browser tab (Chrome), click **Print to PDF**, and set margins to None and Background graphics to On.
 5. Print one full test copy.
 
@@ -14,7 +14,8 @@
 | --- | --- |
 | Holidays, deadlines, quotes, scenes | `data/calendar.json` |
 | Drawing style and character | `data/art-style.json` |
-| Page design | `src/style.css` |
+| Shared page rules | `src/style.css` |
+| Look of one month | `src/worlds.css` (`.w1` to `.w12`) |
 | Cover and back page text | `src/main.js` |
 | One picture | replace `public/art/NN.png` |
 

@@ -237,7 +237,7 @@
         },
         {
           "day": 31,
-          "tab": "SPT OP diperpanjang",
+          "tab": "SPT OP +2 bln",
           "text": "Batas perpanjangan SPT Tahunan Orang Pribadi 2026, jika sudah ada pemberitahuan",
           "kind": "major"
         },
@@ -288,7 +288,7 @@
         },
         {
           "day": 30,
-          "tab": "GIR / Notifikasi",
+          "tab": "GIR GloBE",
           "text": "GloBE Information Return (GIR) atau notifikasi, tahun pengenaan pertama 2025",
           "kind": "major"
         },
@@ -300,7 +300,7 @@
         },
         {
           "day": 30,
-          "tab": "SPT Badan perp.",
+          "tab": "SPT Badan +2 bln",
           "text": "Batas perpanjangan SPT Tahunan Badan 2026, jika sudah ada pemberitahuan",
           "kind": "major"
         },

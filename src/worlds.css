@@ -1,0 +1,166 @@
+/* 12 worlds. Each month: own lettering, date cells, day heads, side panel and quote card. */
+
+/* 1 Januari: toy blocks */
+.w1{--bg:#5BC0EB;--display:'Lilita One';--tag:#FFD23F}
+.w1 h2 span{min-width:12mm;height:14mm;border:.8mm solid var(--ink);border-radius:1.4mm;box-shadow:inset 0 -1.6mm 0 #0003;position:relative}
+.w1 h2 span::before{content:"";position:absolute;top:-2.6mm;left:28%;width:44%;height:2.2mm;background:inherit;border:.7mm solid var(--ink);border-bottom:0;border-radius:.8mm .8mm 0 0}
+.w1 .l0{background:#FFD23F}.w1 .l1{background:#FFF8E7}.w1 .l2{background:#F25F4C;color:#fff}.w1 .l3{background:#4CB963}
+.w1 .year{background:var(--ink);color:#fff;padding:2mm 3mm;border-radius:1mm}
+.w1 .heads span{background:#FFD23F;border:.5mm solid var(--ink);border-radius:1mm}.w1 .heads span:last-child{background:#F25F4C;color:#fff}
+.w1 .cell{border:.5mm solid var(--ink);border-radius:1.2mm;box-shadow:inset 0 -1mm 0 #0000001a}
+.w1 .empty{background:#A9DFF5;border-style:dashed}
+.w1 .panel{border:.8mm solid var(--ink);border-radius:2mm;box-shadow:1.4mm 1.4mm 0 #2E86B0}
+.w1 h3{background:#F25F4C;color:#fff;padding:1.2mm 3mm;border-radius:1mm}
+.w1 .quote{background:#FFF8E7;border:1.1mm solid var(--ink);border-radius:3mm;box-shadow:2mm 2mm 0 #F25F4C}
+
+/* 2 Februari: bubble gum, everything round, panel on the left */
+.w2{--bg:#FF9EB5;--display:'Sniglet';--tag:#8E6CC5;--tagtext:#fff;--gap:1.2mm}
+.w2 h2{gap:0;font-weight:800;font-size:30pt}
+.w2 h2 span{width:13.4mm;height:13.4mm;border-radius:50%;background:#fff;color:#8A3FA0;margin-right:-1.3mm;border:.6mm solid #8E6CC5}
+.w2 h2 .l1,.w2 h2 .l3{background:#8E6CC5;color:#fff}
+.w2 .year{display:none}
+.w2 .heads span{background:#8E6CC5;color:#fff;border-radius:9mm}
+.w2 .cell{border-radius:4mm;padding:1.6mm 2mm 1.4mm;background:#fff}
+.w2 .hol{background:#FFE0DA}.w2 .cuti{outline:.6mm dashed var(--red);outline-offset:-.8mm}
+.w2 .tab{border-radius:3mm;padding-inline:1.2mm;margin-inline:-.9mm;text-align:center}
+.w2 .panel{background:#fff;border-radius:9mm;padding:7mm 7mm 6mm;border:1mm solid #8E6CC5}
+.w2 h3{color:#8A3FA0}
+.w2 .quote{background:#fff;border:1.2mm solid #8E6CC5;border-radius:12mm}.w2 .quote-month{border-radius:6mm;left:12mm}
+
+/* 3 Maret: exercise book, dates written by hand on ruled lines */
+.w3{--bg:#4CB963;--display:'Gochi Hand';--numfont:'Gochi Hand';--headfont:'Gochi Hand';--tag:#FFD23F;--gap:0mm;--red:#C2261A}
+.w3 h2{font-size:43pt;gap:0;color:#fff}
+.w3 h2 span{transform:none}.w3 .year{font-size:22pt;color:#FFE58A}
+.w3 .cal{background:#fff repeating-linear-gradient(transparent 0 3.1mm,#CFE6F5 3.1mm 3.3mm);border-left:4mm solid #fff;box-shadow:inset .5mm 0 0 #F28B82,1mm 1mm 0 #fff,2mm 2mm 0 #2B8040;border-radius:0 2mm 2mm 0;padding:1mm 1mm 1mm 0}
+.w3 .heads span{font-size:12pt;color:#1F5F96;padding:.6mm 0}.w3 .heads span:last-child{color:var(--red)}
+.w3 .cell{background:none;border-right:.25mm solid #8FB9D6;border-bottom:.25mm solid #8FB9D6}
+.w3 .num b{font-size:19pt;font-weight:400;color:#1F3F86}.w3 .sun b,.w3 .hol b,.w3 .cuti b{color:var(--red)}
+.w3 .hol{background:#FFE3DEcc}.w3 .hol .num b{border:.5mm solid var(--red);border-radius:50%;padding:.2mm 1.6mm}
+.w3 .hol .num{height:7.6mm}.w3 .cuti{background:#FFF6C7}
+.w3 .tab{border-radius:0;background:#CDEBFA}.w3 .tab.major{background:#FFD23F}
+.w3 .panel{background:#FFF3A8;transform:rotate(.8deg);box-shadow:1.2mm 1.4mm 0 #2B8040;padding-top:6mm}
+.w3 h3{font-size:16pt;color:#C2261A;border-bottom:.5mm solid #C2261A}
+.w3 .quote{background:#fff repeating-linear-gradient(transparent 0 6.8mm,#CFE6F5 6.8mm 7.1mm);box-shadow:2mm 2mm 0 #FF9F1C;border:.6mm solid var(--ink);padding-left:13mm}
+.w3 .quote::before{content:"";position:absolute;left:8.5mm;top:0;bottom:0;border-left:.5mm solid #F28B82}
+.w3 .quote blockquote{color:#1F3F86;line-height:1}
+
+/* 4 April: airport board and boarding pass */
+.w4{--bg:#FF9F1C;--display:'Bungee';--tag:#5BC0EB;--gap:.7mm}
+.w4 header{background:#24303F;border-radius:2mm;padding:0 4mm;justify-content:space-between}
+.w4 h2{font-size:27pt;gap:.8mm}.w4 h2 span{transform:none;width:11.5mm;height:12.5mm;background:linear-gradient(#3A4A5E 49%,#141C26 49% 51%,#324154 51%);color:#FFD23F;border-radius:.8mm}
+.w4 .year{color:#fff;font-size:15pt}
+.w4 .cal{background:#24303F;border-radius:2mm;padding:1.6mm}
+.w4 .heads span{color:#FFD23F}.w4 .heads span:last-child{color:#FF9C8C}
+.w4 .cell{border-radius:1.6mm;border-left:.6mm dashed #FF9F1C}
+.w4 .empty{background:#33445A;border-left:0}
+.w4 .panel{border-radius:3mm;padding-top:11mm;background:linear-gradient(#5BC0EB 7.5mm,#FFF8E7 7.5mm);-webkit-mask:radial-gradient(circle 2.4mm at 0 7.5mm,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 2.4mm at 100% 7.5mm,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.w4 h3{font-size:8.6pt}
+.w4 .quote{background:linear-gradient(#5BC0EB 5mm,#FFF8E7 5mm);border-radius:3mm;border:.8mm solid var(--ink);padding-top:13mm}.w4 .quote blockquote{line-height:1.12}
+
+/* 5 Mei: market stall, price tags and a paper receipt */
+.w5{--bg:#FFD23F;--display:'Chewy';--tag:#4CB963;--gap:1mm}
+.w5 h2{gap:1.4mm}.w5 h2 span{height:14mm;padding:0 3.4mm 0 5mm;background:#F25F4C;color:#fff;clip-path:polygon(0 50%,3mm 0,100% 0,100% 100%,3mm 100%)}
+.w5 h2 .l1{background:#2F8F47}.w5 .year{font-size:20pt}
+.w5 .heads span{background:#2F8F47;color:#fff;font-size:10pt;border-radius:.6mm}
+.w5 .cell{clip-path:polygon(0 0,calc(100% - 2.4mm) 0,100% 2.4mm,100% 100%,0 100%);padding-right:1.4mm}
+.w5 .star{margin-right:1.6mm}
+.w5 .empty{background:#FFE58A}.w5 .hol{background:#FFC9BE}.w5 .cuti{background:#FFEBC2}
+.w5 .panel{background:#fff;padding:6mm 5mm 7mm;clip-path:polygon(0 0,100% 0,100% calc(100% - 2.6mm),95% 100%,90% calc(100% - 2.6mm),85% 100%,80% calc(100% - 2.6mm),75% 100%,70% calc(100% - 2.6mm),65% 100%,60% calc(100% - 2.6mm),55% 100%,50% calc(100% - 2.6mm),45% 100%,40% calc(100% - 2.6mm),35% 100%,30% calc(100% - 2.6mm),25% 100%,20% calc(100% - 2.6mm),15% 100%,10% calc(100% - 2.6mm),5% 100%,0 calc(100% - 2.6mm))}
+.w5 .panel li{border-bottom:.25mm dashed #999;padding-bottom:.7mm}.w5 h3{font-size:13pt;color:#2F8F47}.w5 .alt{color:#C8321F}
+.w5 .quote{background:#fff;border:.9mm solid var(--ink);border-top:4mm solid #4CB963;box-shadow:1.8mm 1.8mm 0 #F25F4C}.w5 .quote-month{top:-6mm}
+
+/* 6 Juni: puppet theatre, tickets on stage */
+.w6{--bg:#6E4DA8;--display:'Bubblegum Sans';--tag:#FFD23F;--gap:1mm}
+.w6 .stage{inset-inline:13mm;grid-template-columns:124mm 1fr;column-gap:4mm}
+.w6 h2{font-size:42pt;color:#FFD23F;gap:.6mm;text-shadow:.8mm .8mm 0 #2B2A33}.w6 .year{font-size:22pt;color:#FF9EB5}
+.w6 .heads span{background:#E0567A;color:#fff;border-radius:3mm 3mm 0 0;font-size:10pt}
+.w6 .cell{background:radial-gradient(circle 1.1mm at 0 50%,#0000 96%,#FFF3D6) 0 0/51% 100% no-repeat,radial-gradient(circle 1.1mm at 100% 50%,#0000 96%,#FFF3D6) 100% 0/51% 100% no-repeat;padding-inline:1.7mm 1.4mm}
+.w6 .hol{background:radial-gradient(circle 1.1mm at 0 50%,#0000 96%,#FFC9D4) 0 0/51% 100% no-repeat,radial-gradient(circle 1.1mm at 100% 50%,#0000 96%,#FFC9D4) 100% 0/51% 100% no-repeat}
+.w6 .empty{background:#8465BC}
+.w6 .panel{background:#FFF3D6;border:.7mm solid #FFD23F;outline:1.4mm solid #A32B50;outline-offset:-2.6mm;padding:7mm 6mm 6mm}
+.w6 h3{font-size:14pt;color:#A32B50}
+.w6 .quote{background:#FFF8E7;border:1.4mm solid #E0567A;border-radius:14mm 14mm 14mm 2mm}.w6 .quote-month{left:14mm}
+
+/* 7 Juli: chalkboard */
+.w7{--bg:#F6C766;--display:'Cabin Sketch';--numfont:'Patrick Hand';--headfont:'Patrick Hand';--tag:#FFD23F;--gap:0mm;--redtext:#FFB3A3;--hol:#7A3B3B}
+.w7 h2{font-weight:700;font-size:44pt;gap:.6mm;color:#B63424}.w7 .year{font-size:20pt;font-weight:700}
+.w7 .cal{background:#275A4B;border:2mm solid #A8672F;border-radius:1.6mm;padding:1.4mm 1.8mm;color:#fff}
+.w7 .heads span{font-size:12pt;color:#FFE58A;border-bottom:.5mm solid #ffffffb0}
+.w7 .cell{background:none;border-right:.3mm dashed #ffffff80;border-bottom:.3mm dashed #ffffff80}.w7 .cell:nth-child(7n){border-right:0}
+.w7 .num b{font-size:20pt;font-weight:400}.w7 .star{color:#FFD23F}
+.w7 .panel{background:#fff;border:.8mm solid var(--ink);border-radius:1mm;--redtext:var(--red);box-shadow:-1.2mm 1.4mm 0 #5BC0EB,-2.4mm 2.8mm 0 #F25F4C}
+.w7 h3{font-weight:700;font-size:15pt;color:#275A4B}
+.w7 .quote{background:#275A4B;border:2.2mm solid #A8672F;border-radius:2mm;color:#fff}.w7 .quote blockquote{font-weight:700}.w7 .quote-month{font-weight:700;top:-5mm}
+
+/* 8 Agustus: 17-an, bunting letters, race bib */
+.w8{--bg:#DFF3FB;--display:'Luckiest Guy';--tag:#F25F4C;--tagtext:#fff;--gap:.9mm}
+.w8 h2{font-size:27pt;gap:.4mm;align-self:flex-start}
+.w8 h2 span{width:14mm;height:17mm;padding-bottom:4mm;background:#D9382A;color:#fff;clip-path:polygon(0 0,100% 0,82% 62%,50% 100%,18% 62%);transform:none}
+.w8 h2 .l1,.w8 h2 .l3{background:#fff;color:#D9382A}.w8 .year{color:#D9382A;font-size:17pt}
+.w8 .heads span{background:#D9382A;color:#fff;padding:1.4mm 0 .7mm}
+.w8 .cell{background:#fff;border-top:1.1mm solid #F25F4C;border-radius:0 0 1.6mm 1.6mm;padding-top:.6mm}
+.w8 .cell:nth-child(2n){border-top-color:#4CB963}
+.w8 .cell.empty{background:#ffffff80;border-top-color:#0000}.w8 .hol{background:#FFD9D1}
+.w8 .panel{background:#fff;border:1mm solid #D9382A;border-radius:2mm;padding:6.4mm 6mm 4.6mm;background-image:radial-gradient(circle,#2B2A33 1mm,#0000 1.05mm),radial-gradient(circle,#2B2A33 1mm,#0000 1.05mm);background-size:5mm 5mm;background-repeat:no-repeat;background-position:.6mm .6mm,calc(100% - .6mm) .6mm}
+.w8 h3{color:#D9382A;font-size:11pt}
+.w8 .quote{background:#fff;border:1.2mm solid #D9382A;border-bottom-width:4mm}.w8 .quote blockquote{line-height:1.12}
+
+/* 9 September: lab, graph paper and a clipboard, panel on the left */
+.w9{--bg:#5BC0EB;--display:'Titan One';--tag:#FF9F1C;--gap:1.1mm}
+.w9 h2{font-size:23pt;gap:.9mm}
+.w9 h2 span{width:11.4mm;height:15mm;padding-top:3.6mm;background:linear-gradient(#0000 34%,#B79BE3 34%);border:.6mm solid var(--ink);border-top:0;border-radius:0 0 5.5mm 5.5mm;transform:none;background-color:#fff}
+.w9 h2 .l1{background-image:linear-gradient(#0000 26%,#7FD18F 26%)}.w9 h2 .l2{background-image:linear-gradient(#0000 40%,#FFB547 40%)}.w9 h2 .l3{background-image:linear-gradient(#0000 30%,#FF9EB5 30%)}
+.w9 .year{font-size:14pt}
+.w9 .cal{background:#fff linear-gradient(#D8ECF7 .2mm,#0000 .2mm) 0 0/3mm 3mm;background-image:linear-gradient(#D8ECF7 .2mm,#0000 .2mm),linear-gradient(90deg,#D8ECF7 .2mm,#0000 .2mm);background-size:3mm 3mm;border:.8mm solid var(--ink);border-radius:2mm;padding:1.6mm}
+.w9 .heads span{background:#8E6CC5;color:#fff;border-radius:.8mm;font-size:7.6pt}
+.w9 .cell{background:#ffffffd0;border:.4mm solid #8E6CC5;border-radius:1mm 1mm 3mm 3mm}.w9 .empty{background:none;border:0}
+.w9 .tab:last-child{border-radius:.7mm .7mm 2mm 2mm}
+.w9 .panel{border:2mm solid #B9793F;border-radius:2mm;background:#fff;padding:7mm 5mm 3.6mm;position:relative}
+.w9 .panel::before{content:"";position:absolute;left:50%;top:-3.4mm;width:20mm;height:6mm;margin-left:-10mm;background:#C9CED6;border:.6mm solid var(--ink);border-radius:1.6mm}
+.w9 h3{font-size:9.4pt;color:#5B3E8F}
+.w9 .quote{background:#fff linear-gradient(#D8ECF7 .2mm,#0000 .2mm);background-image:linear-gradient(#D8ECF7 .2mm,#0000 .2mm),linear-gradient(90deg,#D8ECF7 .2mm,#0000 .2mm);background-size:4mm 4mm;border:1mm solid var(--ink);border-radius:3mm 3mm 12mm 12mm;padding-bottom:9mm}
+
+/* 10 Oktober: plates on a table cloth, recipe card */
+.w10{--bg:#FFE9A8;--display:'Chewy';--tag:#8E6CC5;--tagtext:#fff;--gap:.9mm}
+.w10 h2{gap:.6mm;font-size:27pt}.w10 h2 span{width:14.4mm;height:14.4mm;border-radius:50%;background:#fff;border:.7mm solid var(--ink);box-shadow:inset 0 0 0 1.3mm #fff,inset 0 0 0 1.8mm #F25F4C}
+.w10 h2 .l1,.w10 h2 .l3{box-shadow:inset 0 0 0 1.3mm #fff,inset 0 0 0 1.8mm #5BC0EB}.w10 .year{font-size:18pt}
+.w10 .heads span{background:#C93F2E;color:#fff;border-radius:3mm 3mm .6mm .6mm;font-size:10pt}
+.w10 .cell{border-radius:2mm;border:.5mm solid #C93F2E}
+.w10 .num b{display:grid;place-items:center;min-width:6.6mm;height:6.6mm;border-radius:50%;background:#fff;border:.35mm solid #D9B779;font-size:12.5pt}.w10 .num{height:6.8mm}
+.w10 .empty{background:#fff8e7b0;border-style:dashed}
+.w10 .panel{background:#fff;border-top:3mm solid #C93F2E;border-radius:2mm;box-shadow:0 0 0 .5mm var(--ink);padding-top:5mm}
+.w10 h3{font-size:13.5pt;color:#C93F2E}.w10 .panel li{border-bottom:.2mm solid #BFD9E8;padding-bottom:.6mm}
+.w10 .quote{background:#fff;border:.8mm solid var(--ink);border-top:4mm solid #C93F2E;border-radius:3mm}.w10 .quote-month{top:-6mm}
+
+/* 11 November: evidence board, typewriter and pinned cards, panel on the left */
+.w11{--bg:#C98B4E;--display:'Special Elite';--numfont:'Special Elite';--headfont:'Special Elite';--tag:#C8321F;--tagtext:#fff;--gap:1.3mm}
+.w11 h2{gap:.7mm;font-size:27pt}.w11 h2 span{height:13mm;min-width:9.6mm;padding:1.2mm 1mm 0;background:#FFF8E7;box-shadow:.7mm .9mm 0 #00000040}
+.w11 h2 .l1{background:var(--ink);color:#fff}.w11 h2 .l2{background:#FFD23F}.w11 h2 .l3{background:#FF9EB5}.w11 .year{background:#FFF8E7;padding:1.6mm 2mm .8mm;transform:rotate(3deg)}
+.w11 .heads span{background:#5B3A1C;color:#FFF8E7;padding:1.4mm 0 .7mm}
+.w11 .cell{transform:rotate(var(--r));box-shadow:.5mm .7mm 0 #00000040;padding-top:1.5mm}
+.w11 .cell::before{content:"";position:absolute;left:50%;top:-.6mm;width:1.7mm;height:1.7mm;margin-left:-.8mm;border-radius:50%;background:#C8321F;border:.25mm solid var(--ink)}
+.w11 .num b{font-size:14pt;font-weight:400}
+.w11 .empty{background:none;box-shadow:none}.w11 .empty::before{display:none}
+.w11 .panel{background:#F1D9A0;border-radius:0 3mm 2mm 2mm;margin-top:4mm;position:relative;box-shadow:1mm 1.2mm 0 #00000040}
+.w11 .panel::before{content:"";position:absolute;left:0;top:-4mm;width:24mm;height:4.2mm;background:#F1D9A0;border-radius:1.4mm 3mm 0 0}
+.w11 h3{font-size:10.5pt;color:#8E1F12}
+.w11 .mini-a{align-items:flex-end}
+.w11 .quote{background:#FFF8E7;box-shadow:1.6mm 2mm 0 #00000050;transform:rotate(-1.4deg);padding-top:11mm}.w11 .quote blockquote{line-height:1.12}
+
+/* 12 Desember: lunch box compartments and a menu with a graduation ribbon */
+.w12{--bg:#FF9EB5;--display:'Lilita One';--tag:#2F8F47;--tagtext:#fff;--gap:1.1mm}
+.w12 h2{font-size:30pt;gap:.8mm}.w12 h2 span{min-width:11.6mm;height:12.4mm;margin-top:2mm;background:var(--ink);color:#fff;border-radius:0 0 1.6mm 1.6mm;position:relative}
+.w12 h2 span::before{content:"";position:absolute;left:-.9mm;right:-.9mm;top:-1.9mm;height:3mm;background:var(--ink);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.w12 h2 .l1,.w12 h2 .l1::before{background:#2F8F47}.w12 h2 .l2,.w12 h2 .l2::before{background:#C93F2E}.w12 h2 .l3,.w12 h2 .l3::before{background:#6E4DA8}.w12 .year{font-size:15pt}
+.w12 .cal{background:#F07F2E;border:.9mm solid var(--ink);border-radius:4mm;padding:1.5mm}
+.w12 .heads span{padding:.6mm 0}
+.w12 .heads span{color:#fff;font-size:9.4pt}
+.w12 .cell{border-radius:2.4mm;padding:.5mm 1.1mm .8mm 1.4mm;gap:.2mm;box-shadow:inset .5mm .6mm 0 #00000026}
+.w12 .empty{background:#FFB57A}
+.w12 .panel{background:#FFFDF5;border:.6mm solid #C9A24B;outline:.4mm solid #C9A24B;outline-offset:-1.8mm;padding:7mm 6mm 5mm}
+.w12 h3{color:#2F8F47;font-size:12pt}
+.w12 .quote{background:#FFFDF5;border:.8mm solid #C9A24B;outline:.5mm solid #C9A24B;outline-offset:-2.4mm;padding:11mm 9mm 9mm}
+
+/* quote cards on pictures that keep their current art */
+.w7 .quote{--maxh:57;width:92mm;padding:7mm 7mm 5mm}.w8 .quote{--maxh:60;width:98mm;padding:7mm 7mm 5mm}.w10 .quote{--maxh:46;width:92mm;padding:6mm 8mm 5mm}
+.w7 .quote p,.w8 .quote p,.w10 .quote p{margin-top:2.6mm}
