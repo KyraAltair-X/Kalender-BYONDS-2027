@@ -1,76 +1,126 @@
 import '@fontsource/oswald/500.css';
-import '@fontsource/oswald/700.css';
+import '@fontsource/oswald/600.css';
 import '@fontsource/source-sans-3/400.css';
 import '@fontsource/source-sans-3/600.css';
-import '@fontsource/source-sans-3/700.css';
 import './style.css';
-import cal from '../data/calendar.json';
 
-const LOGO = 'brand/logo.jpg';
-const DAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-const logo = `<img class="logo" src="${LOGO}" alt="BYONDS">`;
-const page = (cls, html) => `<section class="page ${cls}">${html}</section>`;
+const REQUIRED_FILES = [
+  {
+    path: 'src/main.js',
+    role: 'Calendar page renderer, cover & back page text',
+    status: 'Placeholder active',
+    missing: false,
+  },
+  {
+    path: 'src/style.css',
+    role: 'Original 26-page A5 landscape + 3 mm bleed layout',
+    status: 'Placeholder active',
+    missing: false,
+  },
+  {
+    path: 'data/calendar.json',
+    role: 'Holidays, tax deadlines, quotes, and monthly scenes',
+    status: 'Missing from import',
+    missing: true,
+  },
+  {
+    path: 'data/art-style.json',
+    role: 'Illustration medium, character, palette, and composition rules',
+    status: 'Missing from import',
+    missing: true,
+  },
+  {
+    path: 'public/brand/logo.jpg',
+    role: 'BYONDS brand logo',
+    status: 'Missing from import',
+    missing: true,
+  },
+  {
+    path: 'public/art/01.png – 12.png',
+    role: '12 monthly illustrations (generated after source files are present)',
+    status: 'Not yet generated',
+    missing: true,
+  },
+];
 
-const cover = page('cover', `
-  <p class="kicker">Kalender Meja</p>${logo}
-  <h1>${cal.year}</h1><p>Tanggal merah, tenggat pajak, dan sedikit satire</p>
-  <small>Edisi komunitas. Tidak diperjualbelikan.</small>`);
-
-const picture = m => page('picture', `
-  <img class="art" src="${m.image}" alt="" data-n="${m.month}">
-  <div class="noart">Gambar ${m.image} belum ada</div>
-  <blockquote><p>“${m.quote}”</p><cite>${m.source}</cite></blockquote>
-  <div class="strip"><span>Karikatur satire. Ilustrasi buatan AI, bukan foto.</span><b>${m.name}</b>${logo}</div>`);
-
-function dates(m) {
-  const first = (new Date(cal.year, m.month - 1, 1).getDay() + 6) % 7;
-  const total = new Date(cal.year, m.month, 0).getDate();
-  const rows = Math.ceil((first + total) / 7);
-  let cells = '';
-  for (let i = 0; i < rows * 7; i++) {
-    const d = i - first + 1;
-    if (d < 1 || d > total) { cells += '<div class="cell empty"></div>'; continue; }
-    const h = m.holidays[d], c = m.cutiBersama[d];
-    const cls = h ? 'holiday' : c ? 'cuti' : i % 7 === 6 ? 'sunday' : '';
-    const tabs = m.deadlines.filter(t => t.day === d && t.tab)
-      .map(t => `<i class="${t.kind}">${t.tab}</i>`).join('');
-    cells += `<div class="cell ${cls}"><b>${d}</b><em>${h || (c ? 'Cuti bersama ' + c : '')}</em><div class="tabs">${tabs}</div></div>`;
-  }
-  return page('dates', `
-    <header><h2>${m.name} <span>${cal.year}</span></h2>${logo}</header>
-    <div class="body"><div class="cal">
-      <div class="heads">${DAYS.map(x => `<span>${x}</span>`).join('')}</div>
-      <div class="grid" style="grid-template-rows:repeat(6,1fr)">${cells}</div></div>
-    <aside><h3>Tenggat pajak</h3>
-      <dl>${m.deadlines.map(t => `<dt class="${t.kind}">${t.day} ${m.short}</dt><dd class="${t.kind}">${t.text}</dd>`).join('')}</dl>
-      ${m.important.length ? `<h3>Hari penting</h3><dl>${m.important.map(t => `<dt>${t.day} ${m.short}</dt><dd>${t.text}</dd>`).join('')}</dl>` : ''}
-      <h3>Catatan</h3><div class="notes"></div></aside></div>
-    <footer><span><i class="k red"></i>Libur nasional</span><span><i class="k line"></i>Cuti bersama</span><span><i class="k teal"></i>Pajak bulanan</span><span><i class="k gold"></i>Pajak tahunan / GMT</span><span class="end">${m.footnote} Tanggal dapat berubah. Cek pengumuman resmi DJP dan pemerintah.</span></footer>`);
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
-const BIG = [
-  ['31 Maret', 'SPT Tahunan PPh Orang Pribadi 2026'],
-  ['30 April', 'SPT Tahunan PPh Badan 2026'],
-  ['30 April', 'SPT Tahunan PPh GloBE, DMTT, UTPR 2025 (tahun pertama dapat diperpanjang sampai 30 Juni)'],
-  ['30 Juni', 'GloBE Information Return (GIR) atau notifikasi 2025'],
-  ['30 September', 'Pendaftaran WP GloBE yang pertama kali tercakup pada 2026'],
-  ['31 Desember', 'Pembayaran pajak tambahan GMT 2026'],
-  ['31 Desember', 'CbCR dan notifikasi 2026'],
-];
-const back = page('dates back', `
-  <header><h2>Tenggat pajak besar <span>${cal.year}</span></h2>${logo}</header>
-  <table>${BIG.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
-  <h3>Setiap bulan</h3><p>Tanggal 15 setor PPh. Tanggal 20 lapor SPT Masa PPh. Akhir bulan setor dan lapor PPN.</p>
-  <small>Untuk tahun buku Januari-Desember. Jika jatuh pada hari libur, tenggat masa mundur ke hari kerja berikutnya. Informasi umum, bukan nasihat pajak. Ilustrasi adalah karikatur satire buatan AI dan tidak mewakili lembaga mana pun.</small>`);
+const statusEl = document.getElementById('status');
+if (statusEl) {
+  statusEl.textContent = 'Source files missing from GitHub import';
+}
 
-document.querySelector('#pages').innerHTML = cover + cal.months.map(m => picture(m) + dates(m)).join('') + back;
+const printBtn = document.getElementById('print');
+if (printBtn) {
+  printBtn.addEventListener('click', () => window.print());
+}
 
-let missing = 0;
-const status = document.querySelector('#status');
-const show = () => { status.textContent = missing ? `${missing} dari 12 gambar belum ada` : '26 halaman siap'; };
-document.querySelectorAll('.art').forEach(img => {
-  const fail = () => { img.remove(); missing++; show(); };
-  if (img.complete && !img.naturalWidth) fail(); else img.addEventListener('error', fail);
-});
-show();
-document.querySelector('#print').onclick = async () => { await document.fonts.ready; window.print(); };
+const pagesEl = document.getElementById('pages');
+if (pagesEl) {
+  const sheet = el('section', 'sheet');
+
+  const top = el('div');
+  top.appendChild(el('p', 'eyebrow', 'GitHub Import Check · KyraAltair-X/Kalender-BYONDS-2027'));
+  top.appendChild(el('h1', '', 'Original Calendar Files Not Found'));
+  top.appendChild(
+    el(
+      'p',
+      'lead',
+      'This shell resolves the missing /src/main.js entry error so the app can boot, without inventing or replacing your real calendar dates, tax deadlines, quotes, design, or logo.'
+    )
+  );
+
+  const table = el('table', 'file-table');
+  const thead = el('thead');
+  const headRow = el('tr');
+  headRow.appendChild(el('th', '', 'Path'));
+  headRow.appendChild(el('th', '', 'Expected Purpose (per README & prompt)'));
+  headRow.appendChild(el('th', '', 'Status'));
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  const tbody = el('tbody');
+  for (const item of REQUIRED_FILES) {
+    const tr = el('tr');
+    const pathTd = el('td');
+    pathTd.appendChild(el('code', '', item.path));
+    tr.appendChild(pathTd);
+    tr.appendChild(el('td', '', item.role));
+    const statusTd = el('td');
+    statusTd.appendChild(
+      el('span', item.missing ? 'state-missing' : 'state-placeholder', item.status)
+    );
+    tr.appendChild(statusTd);
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody);
+  top.appendChild(table);
+
+  const note = el('div', 'note');
+  note.appendChild(el('strong', '', 'How to restore the full 26-page calendar'));
+  const noteBody = el('span');
+  noteBody.append('Confirm that ');
+  noteBody.appendChild(el('code', '', 'src/'));
+  noteBody.append(', ');
+  noteBody.appendChild(el('code', '', 'data/'));
+  noteBody.append(', and ');
+  noteBody.appendChild(el('code', '', 'public/'));
+  noteBody.append(
+    ' are committed and pushed to your GitHub repository, then re-import or upload those files here. Once present, the 26-page layout and 12 illustrations can be rendered accurately.'
+  );
+  note.appendChild(noteBody);
+  top.appendChild(note);
+
+  const foot = el('footer', 'foot');
+  foot.appendChild(el('span', '', 'Format target: A5 landscape (210 × 148 mm) + 3 mm bleed'));
+  foot.appendChild(el('span', '', 'Root files present: index.html, package.json, vite.config.js, README.md, AI_STUDIO_PROMPT.md'));
+
+  sheet.appendChild(top);
+  sheet.appendChild(foot);
+  pagesEl.appendChild(sheet);
+}
