@@ -1,0 +1,8 @@
+{
+  "medium": "Hand-drawn Indonesian newspaper editorial cartoon: confident black ink outlines of varying width, watercolour wash, light paper grain, soft cross-hatching. Clearly a drawing, never photorealistic, never a 3D render, never a face taken from a photo.",
+  "character": "An editorial-cartoon caricature of President Prabowo Subianto: an older, stout man with a large round head, full cheeks, small expressive eyes, short greying hair, black peci, cream safari shirt with four pockets, dark trousers. Big gesturing hands. Good-natured and theatrical. The joke comes from the situation and props, never from mocking his body, age, health, family or religion.",
+  "fallbackCharacter": "Pak Podium, an original mascot who resembles no real person: a stout wooden speaker's podium with cartoon arms and legs, two microphones as eyes, and a black peci on top.",
+  "palette": "Warm paper #F6F0E4, antique gold #C79A5B, deep teal #2F5568, ink #0E0F11, plus the scene's accent colour.",
+  "composition": "Landscape 3:2, highest resolution available. Main character in the right half. Upper-left 45% calm and nearly empty for a quote panel. No faces in the top 12%. Keep the bottom strip simple.",
+  "avoid": "Words, letters, captions, signatures, watermarks (except the number 11 in March), party logos, state emblems, military insignia, brand logos, damaged flags, religious symbols, weapons, blood, alcohol, nudity, any other recognisable real person."
+}
