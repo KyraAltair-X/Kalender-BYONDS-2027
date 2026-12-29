@@ -25,7 +25,7 @@
 .w2 .tab{border-radius:3mm;padding-inline:1.2mm;margin-inline:-.9mm;text-align:center}
 .w2 .panel{background:#fff;border-radius:9mm;padding:7mm 7mm 6mm;border:1mm solid #8E6CC5}
 .w2 h3{color:#8A3FA0}
-.w2 .quote{background:#fff;border:1.2mm solid #8E6CC5;border-radius:12mm}.w2 .quote-month{border-radius:6mm;left:12mm}
+.w2 .quote{--maxh:58;width:96mm;padding:7mm 8mm 7mm;background:#fff;border:1.2mm solid #8E6CC5;border-radius:12mm}.w2 .quote-month{border-radius:6mm;left:12mm}
 
 /* 3 Maret: exercise book, dates written by hand on ruled lines */
 .w3{--bg:#4CB963;--display:'Gochi Hand';--numfont:'Gochi Hand';--headfont:'Gochi Hand';--tag:#FFD23F;--gap:0mm;--red:#C2261A}
